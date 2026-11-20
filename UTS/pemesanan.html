@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemesanan - Menmori Resto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="pemesanan">
+
+    <!-- Banner -->
+    <div class="banner">
+        <img src="image/banner.jpg" alt="Banner Website">
+    </div>
+
+    <!-- Menu Navigasi -->
+    <nav class="navbar">
+        <a href="home.html">Home</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="produk.html">Produk</a>
+        <a href="pemesanan.html" class="active">Pemesanan</a>
+        <a href="kontak.html">Kontak</a>
+    </nav>
+
+    <h2>Pemesanan Online</h2>
+    <p class="tagline">Isi formulir di bawah, pesanan akan dikirim ke WhatsApp Heaven Cake.</p>
+
+    <form id="formPesan" class="form-pesan" novalidate>
+
+        <!-- Data pelanggan -->
+        <fieldset>
+            <legend>Data Pemesan</legend>
+
+            <label for="nama">Nama lengkap</label>
+            <input type="text" id="nama" name="nama" placeholder="Contoh: Dhifa" required>
+
+            <label for="hp">Nomor WhatsApp</label>
+            <input type="tel" id="hp" name="hp" placeholder="Contoh: 08123456789" required>
+
+            <label for="tipe">Jenis pesanan</label>
+            <select id="tipe" name="tipe" required>
+                <option value="">-- Pilih --</option>
+                <option value="Makan di tempat">Makan di tempat</option>
+                <option value="Bawa pulang">Bawa pulang (take away)</option>
+                <option value="Diantar">Diantar ke alamat</option>
+            </select>
+
+            <div id="boxAlamat" class="hidden">
+                <label for="alamat">Alamat pengantaran</label>
+                <textarea id="alamat" name="alamat" rows="3" placeholder="Tulis alamat lengkap"></textarea>
+            </div>
+
+            <label for="waktu">Waktu pengambilan / pengantaran</label>
+            <input type="time" id="waktu" name="waktu" min="10:00" max="22:00">
+            <small>Jam operasional: 10.00 - 22.00 WIB. Kosongkan jika ingin secepatnya.</small>
+        </fieldset>
+
+        <!-- Pilih menu -->
+        <fieldset>
+            <legend>Pilih Menu</legend>
+            <p class="petunjuk">Isi jumlah porsi pada menu yang ingin dipesan.</p>
+
+            <div class="menu-item">
+                <label for="menu1">Arbery Cheese Cake</label>
+                <span class="harga">Rp 35.000</span>
+                <input type="number" id="menu1" class="qty" min="0" max="20" value="0"
+                       data-nama="Arbery Cheese Cake" data-harga="35000">
+            </div>
+            <div class="menu-item">
+                <label for="menu2">Caramel Cheese Cake</label>
+                <span class="harga">Rp 35.000</span>
+                <input type="number" id="menu2" class="qty" min="0" max="20" value="0"
+                       data-nama="Caramel Cheese Cake" data-harga="35000">
+            </div>
+            <div class="menu-item">
+                <label for="menu3">Strawberry Cheese Cake</label>
+                <span class="harga">Rp 35.000</span>
+                <input type="number" id="menu3" class="qty" min="0" max="20" value="0"
+                       data-nama="Strawberry Cheese Cake" data-harga="35000">
+            </div>
+            <div class="menu-item">
+                <label for="menu4">Oreo Cheese Cake</label>
+                <span class="harga">Rp 35.000</span>
+                <input type="number" id="menu4" class="qty" min="0" max="20" value="0"
+                       data-nama="Oreo Cheese Cake" data-harga="35000">
+            </div>
+            <div class="menu-item">
+                <label for="menu5">Matcha Cheese Cake</label>
+                <span class="harga">Rp 37.000</span>
+                <input type="number" id="menu5" class="qty" min="0" max="20" value="0"
+                       data-nama="Matcha Cheese Cake" data-harga="37000">
+            </div>
+            <div class="menu-item">
+                <label for="menu6">Tiramisu Cheese Cake</label>
+                <span class="harga">Rp 37.000</span>
+                <input type="number" id="menu6" class="qty" min="0" max="20" value="0"
+                       data-nama="Tiramisu Cheese Cake" data-harga="37000">
+            </div>
+            <div class="menu-item">
+                <label for="menu7">Pastry</label>
+                <span class="harga">Rp 25.000</span>
+                <input type="number" id="menu7" class="qty" min="0" max="20" value="0"
+                       data-nama="Pastry" data-harga="25000">
+            </div>
+            <div class="menu-item">
+                <label for="menu8">Pudding </label>
+                <span class="harga">Rp 30.000</span>
+                <input type="number" id="menu8" class="qty" min="0" max="20" value="0"
+                       data-nama="Pudding" data-harga="30000">
+            </div>
+            <div class="menu-item">
+                <label for="menu9">Ice Cup</label>
+                <span class="harga">Rp 35.000</span>
+                <input type="number" id="menu9" class="qty" min="0" max="20" value="0"
+                       data-nama="Ice Cup" data-harga="35000">
+            </div>
+            <div class="menu-item">
+                <label for="menu10">Wafle</label>
+                <span class="harga">Rp 30.000</span>
+                <input type="number" id="menu10" class="qty" min="0" max="20" value="0"
+                       data-nama="Wafle" data-harga="30000">
+            </div>
+            <div class="menu-item">
+                <label for="menu11">Dubai Cuwy Cookie</label>
+                <span class="harga">Rp 40.000</span>
+                <input type="number" id="menu11" class="qty" min="0" max="20" value="0"
+                       data-nama="Dubai Cuwy Cookie" data-harga="40000">
+            </div>
+            <div class="menu-item">
+                <label for="menu12">Dubai Cuwy Ubee</label>
+                <span class="harga">Rp 40.000</span>
+                <input type="number" id="menu12" class="qty" min="0" max="20" value="0"
+                       data-nama="Dubai Cuwy Ubee" data-harga="40000">
+            </div>
+        </fieldset>
+
+        <!-- Tambahan -->
+        <fieldset>
+            <legend>Pembayaran &amp; Catatan</legend>
+
+            <label for="bayar">Metode pembayaran</label>
+            <select id="bayar" name="bayar" required>
+                <option value="">-- Pilih --</option>
+                <option value="Tunai">Tunai</option>
+                <option value="Transfer">Transfer bank</option>
+                <option value="QRIS">QRIS</option>
+            </select>
+
+            <label for="catatan">Catatan (opsional)</label>
+            <textarea id="catatan" name="catatan" rows="3" placeholder="Contoh: tidak pakai pedas, tanpa daun bawang"></textarea>
+        </fieldset>
+
+        <!-- Ringkasan -->
+        <div class="total-box">
+            <span>Total pesanan</span>
+            <strong id="total">Rp 0</strong>
+        </div>
+
+        <p id="pesanError" class="error" role="alert"></p>
+
+        <button type="submit" class="btn-pesan">Kirim Pesanan via WhatsApp</button>
+    </form>
+
+    <!-- Footer Copyright -->
+    <footer class="footer">Copyright &copy; 2026 Menmori Resto</footer>
+
+    <script>
+        const NOMOR_WA = "628960378423";   // 0896-0378-0423 dalam format internasional
+
+        const form      = document.getElementById("formPesan");
+        const qtys      = document.querySelectorAll(".qty");
+        const totalEl   = document.getElementById("total");
+        const tipe      = document.getElementById("tipe");
+        const boxAlamat = document.getElementById("boxAlamat");
+        const errEl     = document.getElementById("pesanError");
+
+        const rupiah = n => "Rp " + n.toLocaleString("id-ID");
+
+        function hitungTotal() {
+            let total = 0;
+            qtys.forEach(q => total += (parseInt(q.value) || 0) * parseInt(q.dataset.harga));
+            totalEl.textContent = rupiah(total);
+            return total;
+        }
+
+        qtys.forEach(q => q.addEventListener("input", hitungTotal));
+
+        // Tampilkan kolom alamat hanya jika pesanan diantar
+        tipe.addEventListener("change", () => {
+            boxAlamat.classList.toggle("hidden", tipe.value !== "Diantar");
+        });
+
+        form.addEventListener("submit", e => {
+            e.preventDefault();
+            errEl.textContent = "";
+
+            const nama   = form.nama.value.trim();
+            const hp     = form.hp.value.trim();
+            const alamat = form.alamat.value.trim();
+
+            const pesanan = [];
+            qtys.forEach(q => {
+                const jml = parseInt(q.value) || 0;
+                if (jml > 0) pesanan.push({ nama: q.dataset.nama, jml, harga: parseInt(q.dataset.harga) });
+            });
+
+            if (!nama || !hp || !tipe.value || !form.bayar.value) {
+                errEl.textContent = "Lengkapi nama, nomor WhatsApp, jenis pesanan, dan metode pembayaran.";
+                return;
+            }
+            if (tipe.value === "Diantar" && !alamat) {
+                errEl.textContent = "Alamat pengantaran wajib diisi.";
+                return;
+            }
+            if (pesanan.length === 0) {
+                errEl.textContent = "Pilih minimal satu menu.";
+                return;
+            }
+
+            let teks = "*Pesanan Baru - Menmori Resto*\n\n";
+            teks += "Nama: " + nama + "\n";
+            teks += "WhatsApp: " + hp + "\n";
+            teks += "Jenis pesanan: " + tipe.value + "\n";
+            if (tipe.value === "Diantar") teks += "Alamat: " + alamat + "\n";
+            if (form.waktu.value) teks += "Waktu: " + form.waktu.value + " WIB\n";
+            teks += "\n*Daftar pesanan*\n";
+            pesanan.forEach(p => {
+                teks += "- " + p.nama + " x" + p.jml + " = " + rupiah(p.jml * p.harga) + "\n";
+            });
+            teks += "\n*Total: " + rupiah(hitungTotal()) + "*\n";
+            teks += "Pembayaran: " + form.bayar.value + "\n";
+            if (form.catatan.value.trim()) teks += "Catatan: " + form.catatan.value.trim() + "\n";
+
+            window.open("https://wa.me/" + NOMOR_WA + "?text=" + encodeURIComponent(teks), "_blank");
+        });
+    </script>
+
+</body>
+</html>

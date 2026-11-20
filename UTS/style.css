@@ -1,0 +1,210 @@
+/* ===== Reset & dasar ===== */
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: white;
+    color: #222;
+    line-height: 1.5;
+}
+body.home { background: rgb(237, 209, 220); }          /* halaman Home */
+body.produk,
+body.galeri,
+body.kontak,
+body.pemesanan { background: white; }
+
+img { max-width: 100%; display: block; }
+
+/* ===== Banner ===== */
+.banner img { width: 100%; height: auto; }
+
+/* ===== Navigasi ===== */
+.navbar {
+    display: flex;
+    background: rgb(55, 13, 13);
+    margin-top: 20px;
+}
+.navbar a {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    color: rgb(241, 186, 186);
+    font-weight: bold;
+    text-decoration: none;
+}
+.navbar a:hover { background: #c00000; }
+.navbar a.active { background: maroon; }   /* menu halaman aktif */
+
+/* ===== Judul ===== */
+h2, h3, h4 { text-align: center; }
+.tagline { text-align: center; }
+
+/* ===== Grid kartu (produk & galeri) ===== */
+.grid {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid #000;
+    border-left: 1px solid #000;
+}
+.card {
+    padding: 15px;
+    text-align: center;
+    border-right: 1px solid #000;
+    border-bottom: 1px solid #000;
+}
+.card img { width: 100%; margin: 0 auto 8px; }
+.card .nama { font-weight: bold; display: block; }
+.card .harga { color: red; font-weight: bold; display: block; margin-top: 4px; }
+.card .deskripsi {
+    font-weight: bold;
+    border-top: 1px solid #999;
+    border-bottom: 1px solid #999;
+    padding: 8px 0;
+    margin: 8px 0;
+}
+
+/* Home: 3 kolom */
+.home .grid   { grid-template-columns: repeat(3, 1fr); }
+.home .card img { max-width: 180px; }
+/* Produk: 3 kolom */
+.produk .grid { grid-template-columns: repeat(3, 1fr); }
+/* Galeri: 5 kolom */
+.galeri .grid { grid-template-columns: repeat(5, 1fr); }
+.galeri .card { padding: 10px; }
+
+/* ===== Konten utama ===== */
+.content { padding: 0 10px; }
+.content hr { margin: 20px 0; }
+.content p { text-align: justify; }
+.content p.center { text-align: center; }
+
+/* ===== Kontak ===== */
+.kontak-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid #000;
+    border-left: 1px solid #000;
+}
+.kontak-box div {
+    padding: 20px;
+    border-right: 1px solid #000;
+    border-bottom: 1px solid #000;
+}
+.kontak-box a { color: blue; font-weight: bold; }
+
+/* ===== Halaman Pemesanan ===== */
+.form-pesan {
+    max-width: 640px;
+    margin: 20px auto;
+    padding: 0 10px;
+}
+.form-pesan fieldset {
+    border: 1px solid #000;
+    padding: 15px 20px 20px;
+    margin: 0 0 20px;
+}
+.form-pesan legend {
+    font-weight: bold;
+    color: maroon;
+    padding: 0 8px;
+}
+.form-pesan label {
+    display: block;
+    font-weight: bold;
+    margin: 14px 0 4px;
+}
+.form-pesan input[type="text"],
+.form-pesan input[type="tel"],
+.form-pesan input[type="time"],
+.form-pesan select,
+.form-pesan textarea {
+    width: 100%;
+    padding: 9px 10px;
+    font: inherit;
+    border: 1px solid #777;
+    border-radius: 4px;
+    background: white;
+}
+.form-pesan input:focus,
+.form-pesan select:focus,
+.form-pesan textarea:focus {
+    outline: 2px solid red;
+    outline-offset: 1px;
+}
+.form-pesan small { display: block; margin-top: 4px; color: #555; }
+.hidden { display: none; }
+
+.petunjuk { margin: 4px 0 8px; color: #555; }
+.menu-item {
+    display: grid;
+    grid-template-columns: 1fr auto 70px;
+    gap: 12px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #ddd;
+}
+.menu-item label { margin: 0; font-weight: normal; }
+.menu-item .harga { color: red; font-weight: bold; }
+.menu-item .qty {
+    width: 70px;
+    padding: 6px;
+    font: inherit;
+    text-align: center;
+    border: 1px solid #777;
+    border-radius: 4px;
+}
+
+.total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    background: beige;
+    border: 1px solid #000;
+    font-size: 1.1rem;
+}
+.total-box strong { color: red; }
+
+.error { color: #b00000; font-weight: bold; min-height: 1.4em; }
+
+.btn-pesan {
+    width: 100%;
+    padding: 14px;
+    font: inherit;
+    font-weight: bold;
+    color: white;
+    background: red;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.btn-pesan:hover { background: maroon; }
+
+/* ===== Footer ===== */
+.footer {
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    margin-top: 20px;
+}
+
+/* ===== Responsif ===== */
+@media (max-width: 768px) {
+    .galeri .grid { grid-template-columns: repeat(2, 1fr); }
+    .produk .grid,
+    .home .grid   { grid-template-columns: repeat(2, 1fr); }
+    .kontak-box   { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+    .galeri .grid,
+    .produk .grid,
+    .home .grid   { grid-template-columns: 1fr; }
+
+    .navbar { flex-wrap: wrap; }
+    .navbar a { flex: 1 1 33%; }
+
+    .menu-item { grid-template-columns: 1fr 70px; }
+    .menu-item .harga { grid-column: 1; grid-row: 2; }
+    .menu-item .qty { grid-column: 2; grid-row: 1 / span 2; }
+}
