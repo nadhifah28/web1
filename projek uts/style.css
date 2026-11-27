@@ -52,7 +52,7 @@ h2 { color: var(--maroon); margin-bottom: 20px; font-size: 2rem; }
   display: inline-block;
   padding: 12px 28px;
   background: var(--maroon-tua);
-  color: white;
+  color: rgb(255, 255, 255);
   border: 2px solid var(--maroon-tua);
   border-radius: 30px;
   font-size: 1rem;
@@ -158,18 +158,18 @@ nav a.aktif { color: var(--pink); border-bottom: 2px solid var(--pink); }
   padding: 22px;
   border-radius: 16px;
   border-bottom: 4px solid var(--maroon);
-  box-shadow: 0 4px 12px rgba(122, 31, 61, 0.1);
+  box-shadow: 0 4px 12px rgba(161, 173, 51, 0.1);
   color: #3a1a24;
   text-decoration: none;
   transition: transform .2s, box-shadow .2s;
 }
 .kotak a:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 18px rgba(122, 31, 61, 0.25);
+  box-shadow: 0 8px 18px rgba(116, 122, 31, 0.25);
   background: var(--pink-muda);
 }
 .kotak .ikon { display: block; font-size: 2rem; }
-.kotak a b { display: block; color: var(--maroon); margin-top: 4px; }
+.kotak a b { display: block; color: var(--merah-muda); margin-top: 4px; }
 .kotak a small { color: #7d5a66; font-size: .95rem; }
 
 .alamat-box {
