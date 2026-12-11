@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Latihan Login</title>
+</head>
+<body>
+    <h1>Latihan Login</h1>
+    <form id="formLogin">
+        <label for="username">Username</label>
+        <input id="username" type="text" required>
+        <label for="password">Password</label>
+        <input id= "password" type="password" required>
+        <button id="tombolLogin" type="button" onclick="kirimLogin()">Masuk</button>
+    </form>
+    <p id="pesan" role="status">Anda memiliki 3 kesempatan</p>
+
+    <script>
+        var form = document.getElementById("formLogin");
+        var username = document.getElementById("username");
+        var password = document.getElementById("password");
+        var tombol = document.getElementById("tombolLogin");
+        var pesan = document.getElementById("pesan");
+        var lanjutkan;
+        // Function tungguKlik dipanggil oleh await tungguKlik() pada setiap putaran.
+        // Fungsi ini membuat Promise yang masih menunggu dan menyimpan 
+        // fungsi penyelesainya di variasi lanjutkan 
+
+        function tungguKlik() {
+            return new Promise(function (selesai) { lanjutkan = selesai;});
+        }
+        // Fungsi kirimLogin ini memeriksa apakah kedua kolom sudah terisi.
+        // Jika lengkap, lanjutkan() dipanggil sehingga perulangan bisa meneruskan 
+        // pemeriksaan username dan password.
+        function kirimLogin() {
+            if (form.reportValidity()) {lanjutkan();}
+        }
+        // async mengizinkan penggunaan await 
+        async function mulaiLogin() {
+            for (var percobaan = 1; percobaan <= 3; percobaan++) {
+                await tungguKlik(); // Selama jeda, browser tetap bisa menerima ketikan dan klik.
+                if (username.value == "asia" &&
+                    password.value == "kuliahasik") {
+                    pesan.textContent = "Login berhasil";
+                    break; // keluar dari perulangan
+                }
+                var sisa = 3 - percobaan;
+                if (sisa > 0) {
+                    pesan.textContent = "Login gagal. sisa percobaan:" + sisa;
+                } else {
+                    pesan.textContent = "Login gagal. kesempatan habis.";}
+                password.value = "";
+
+            }
+            tombol.disabled = true;
+        } mulaiLogin();
+    </script>
+</body>
+</html>
